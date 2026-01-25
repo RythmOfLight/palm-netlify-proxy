@@ -77,6 +77,9 @@ export default async (request: Request, context: Context) => {
     ...Object.fromEntries(response.headers),
   };
 
+  delete responseHeaders["content-encoding"];
+  delete responseHeaders["content-length"];
+
   return new Response(response.body, {
     headers: responseHeaders,
     status: response.status
